@@ -11,7 +11,7 @@ import (
 
 const (
 	iceStormHitmark          = 118
-	spiritVesselSkullHitmark = 210
+	spiritVesselSkullHitmark = 230 // editedbynekorul, the +20 is to do mav combos
 
 	iceStormAbil = "Ice Storm DMG"
 )

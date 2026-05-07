@@ -419,7 +419,6 @@ func (h *Handler) GetMoonsignLevel() int {
 	return count
 }
 
-<<<<<<< HEAD
 func (h *Handler) GetHexereiCount() int {
 	count := 0
 	for _, char := range h.chars {
@@ -429,7 +428,8 @@ func (h *Handler) GetHexereiCount() int {
 	}
 
 	return count
-=======
+}
+
 func (h *Handler) SetPlayerSpd(s float64, delay int) {
 	cb := func() {
 		prevDisp := h.Displacement()
@@ -451,5 +451,4 @@ func (h *Handler) SetPlayerSpd(s float64, delay int) {
 
 func (h *Handler) Displacement() float64 {
 	return h.speed.Displacement(*h.F)
->>>>>>> jwalk/iansan-newsysfunc
 }

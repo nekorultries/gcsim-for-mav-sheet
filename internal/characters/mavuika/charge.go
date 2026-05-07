@@ -66,6 +66,7 @@ func init() {
 	bikeChargeFrames[action.ActionDash] = 0
 	bikeChargeFrames[action.ActionJump] = 0
 	bikeChargeFrames[action.ActionSwap] = 0
+	bikeChargeFrames[action.ActionWalk] = 0
 
 	bikeChargeFinalFrames = frames.InitAbilSlice(74) // CAF -> NA
 	bikeChargeFinalFrames[action.ActionWalk] = 73
@@ -74,6 +75,7 @@ func init() {
 	bikeChargeFinalFrames[action.ActionJump] = bikeChargeFinalHitmark
 	bikeChargeFinalFrames[action.ActionSwap] = bikeChargeFinalHitmark
 	bikeChargeFinalFrames[action.ActionSkill] = bikeChargeFinalHitmark
+	bikeChargeFinalFrames[action.ActionWalk] = bikeChargeFinalHitmark
 }
 
 // Charge state struct
