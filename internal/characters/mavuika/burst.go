@@ -15,7 +15,7 @@ import (
 const (
 	burstKey          = "mavuika-burst"
 	energyNAICDKey    = "mavuika-fighting-spirit-na-icd"
-	burstDuration     = 7.0 * 60
+	burstDuration     = 7.0 * 60 + 25
 	burstHitmark      = 106
 	maxFightingSpirit = 200
 )

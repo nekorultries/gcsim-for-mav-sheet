@@ -11,7 +11,7 @@ import (
 )
 
 const (
-	itzpapaInterval           = 59
+	itzpapaInterval           = 53
 	obsidianTzitzimitlHitmark = 20
 	particleICDKey            = "citlali-particle-icd"
 	opalFireStateKey          = "opal-fire-state"
@@ -133,7 +133,7 @@ func (c *char) nightsoulPointReduceTask(src int) {
 
 		// reduce 0.8 point every 6f, which is 8 per second
 		prev := c.nightsoulState.Points()
-		c.nightsoulState.ConsumePoints(0.8)
+		c.nightsoulState.ConsumePoints(0.7022064)
 		if c.Base.Cons >= 6 {
 			diff := prev - c.nightsoulState.Points()
 			c.numC6Stacks = min(maxC6Stacks, c.numC6Stacks+diff)
