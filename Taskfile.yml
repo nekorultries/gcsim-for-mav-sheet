@@ -1,0 +1,84 @@
+version: '3'
+
+tasks:
+  build:
+    cmds:
+      - task: protos
+      - task: embed
+      - task: pipeline
+  protos:
+    cmds:
+      - cd ui && yarn install
+      - |
+        protoc --experimental_allow_proto3_optional \
+               --go_out=module=github.com/genshinsim/gcsim:. \
+              --go-grpc_out=module=github.com/genshinsim/gcsim:. \
+              --plugin=./ui/node_modules/.bin/protoc-gen-ts_proto \
+              --ts_proto_opt=useOptionals=all \
+              --ts_proto_opt=snakeToCamel=json \
+              --ts_proto_out=./ui/packages/types/src/generated \
+              --ts_proto_opt=esModuleInterop=true \
+              --ts_proto_opt=useJsonName=true \
+              --ts_proto_opt=outputIndex=true \
+              protos/**/*.proto
+      - go run scripts/bsontags/main.go -dir ./pkg/model -verbose
+      - go run scripts/bsontags/main.go -dir ./backend/pkg/services/db -verbose
+      - go run scripts/bsontags/main.go -dir ./backend/pkg/services/share -verbose
+      - task: msgp
+      # - task: protos-to-ts
+  msgp:
+    dir: ./pkg/stats
+    cmds:
+      - go generate
+  embed:
+    cmds:
+      - sh -c "scripts/build_preview.sh"
+  pipeline:
+    cmds:
+      - go run pipeline/cmd/generate/main.go --gen-char --gen-weap --gen-art --gen-enemies
+  pipeline-avatars:
+    cmds:
+      - go run pipeline/cmd/generate/main.go --gen-char
+  pipeline-weapons:
+    cmds:
+      - go run pipeline/cmd/generate/main.go --gen-weap
+  pipeline-artifacts:
+    cmds:
+      - go run pipeline/cmd/generate/main.go --gen-art
+  pipeline-enemies:
+    cmds:
+      - go run pipeline/cmd/generate/main.go --gen-enemies
+  wasm:
+    dir: cmd/wasm
+    cmds:
+      - go build -o '{{.OUT | default "main.wasm"}}' -ldflags="-X 'main.shareKey=${{if eq OS "windows"}}env:{{end}}GCSIM_SHARE_KEY'"
+      - echo "compiled wasm successfully!"
+    env:
+      GOOS: js
+      GOARCH: wasm
+
+  lint:
+    desc: Run golangci-lint
+    cmds:
+      - golangci-lint run
+
+  lint-fix:
+    desc: Run golangci-lint and fix issues
+    cmds:
+      - golangci-lint run --fix
+
+  dev-server-mode:
+    desc: watches for change and launches server mode
+    watch: true
+    sources:
+      - '**/*.go'
+    vars:
+      WIN_CMD: Get-CimInstance -ClassName Win32_PRocess -Filter "CommandLine LIKE '%GCSIM_SERVER%'" | ForEach-Object -Process {taskkill /F /PID $_.ProcessId}
+    cmds:
+      - cmd: powershell {{shellQuote .WIN_CMD}}
+        platforms: [windows]
+        ignore_error: true
+      - cmd: pkill -f GCSIM_SERVER=1
+        platforms: [linux, darwin]
+        ignore_error: true
+      - go run cmd/server/main.go GCSIM_SERVER=1

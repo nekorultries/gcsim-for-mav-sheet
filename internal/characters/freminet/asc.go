@@ -1,0 +1,59 @@
+package freminet
+
+import (
+	"strings"
+
+	"github.com/genshinsim/gcsim/pkg/core/action"
+	"github.com/genshinsim/gcsim/pkg/core/attributes"
+	"github.com/genshinsim/gcsim/pkg/core/event"
+	"github.com/genshinsim/gcsim/pkg/core/glog"
+	"github.com/genshinsim/gcsim/pkg/core/info"
+	"github.com/genshinsim/gcsim/pkg/core/player/character"
+	"github.com/genshinsim/gcsim/pkg/enemy"
+	"github.com/genshinsim/gcsim/pkg/modifier"
+)
+
+const (
+	a4Key = "freminet-a4-buff"
+)
+
+func (c *char) a1() {
+	if c.Base.Ascension < 1 || c.skillStacks == 4 {
+		return
+	}
+	c.ReduceActionCooldown(action.ActionSkill, 60)
+}
+
+func (c *char) a4() {
+	if c.Base.Ascension < 4 {
+		return
+	}
+
+	a4BuffFunc := func(args ...any) {
+		if _, ok := args[0].(*enemy.Enemy); !ok {
+			return
+		}
+
+		atk := args[1].(*info.AttackEvent)
+		if atk.Info.ActorIndex != c.Index() {
+			return
+		}
+
+		buff := make([]float64, attributes.EndStatType)
+		buff[attributes.DmgP] = 0.4
+
+		c.AddAttackMod(character.AttackMod{
+			Base: modifier.NewBaseWithHitlag(a4Key, 5*60),
+			Amount: func(atk *info.AttackEvent, t info.Target) []float64 {
+				if !strings.HasPrefix(atk.Info.Abil, pressureBaseName) {
+					return nil
+				}
+				return buff
+			},
+		})
+
+		c.Core.Log.NewEvent("freminet a4 proc", glog.LogCharacterEvent, c.Index())
+	}
+
+	c.Core.Events.Subscribe(event.OnShatter, a4BuffFunc, "freminet-a4")
+}

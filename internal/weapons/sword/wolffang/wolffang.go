@@ -1,0 +1,107 @@
+package wolffang
+
+import (
+	"fmt"
+	"slices"
+
+	"github.com/genshinsim/gcsim/pkg/core"
+	"github.com/genshinsim/gcsim/pkg/core/attacks"
+	"github.com/genshinsim/gcsim/pkg/core/attributes"
+	"github.com/genshinsim/gcsim/pkg/core/event"
+	"github.com/genshinsim/gcsim/pkg/core/info"
+	"github.com/genshinsim/gcsim/pkg/core/keys"
+	"github.com/genshinsim/gcsim/pkg/core/player/character"
+	"github.com/genshinsim/gcsim/pkg/modifier"
+)
+
+func init() {
+	core.RegisterWeaponFunc(keys.WolfFang, NewWeapon)
+}
+
+type Weapon struct {
+	Index  int
+	refine int
+	c      *core.Core
+	char   *character.CharWrapper
+}
+
+func (w *Weapon) SetIndex(idx int) { w.Index = idx }
+func (w *Weapon) Init() error      { return nil }
+
+// DMG dealt by Elemental Skill and Elemental Burst is increased by 16%. When an Elemental Skill hits an opponent,
+// its CRIT Rate will be increased by 2%. When an Elemental Burst hits an opponent, its CRIT Rate will be increased by 2%.
+// Both of these effects last 10s separately, have 4 max stacks, and can be triggered once every 0.1s.
+func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) (info.Weapon, error) {
+	w := &Weapon{
+		refine: p.Refine,
+		c:      c,
+		char:   char,
+	}
+
+	mFirst := make([]float64, attributes.EndStatType)
+	mFirst[attributes.DmgP] = 0.12 + 0.04*float64(p.Refine)
+	char.AddAttackMod(character.AttackMod{
+		Base: modifier.NewBase("wolf-fang", -1),
+		Amount: func(atk *info.AttackEvent, t info.Target) []float64 {
+			switch atk.Info.AttackTag {
+			case attacks.AttackTagElementalArt:
+			case attacks.AttackTagElementalArtHold:
+			case attacks.AttackTagElementalBurst:
+			default:
+				return nil
+			}
+			return mFirst
+		},
+	})
+
+	w.addEvent("wolf-fang-skill", attacks.AttackTagElementalArt, attacks.AttackTagElementalArtHold)
+	w.addEvent("wolf-fang-burst", attacks.AttackTagElementalBurst)
+
+	return w, nil
+}
+
+func (w *Weapon) addEvent(name string, tags ...attacks.AttackTag) {
+	stacks := 0
+	cr := 0.015 + 0.005*float64(w.refine)
+	m := make([]float64, attributes.EndStatType)
+	icd := name + "-icd"
+
+	w.c.Events.Subscribe(event.OnEnemyDamage, func(args ...any) {
+		atk := args[1].(*info.AttackEvent)
+		if atk.Info.ActorIndex != w.char.Index() {
+			return
+		}
+		if w.c.Player.Active() != w.char.Index() {
+			return
+		}
+		if !requiredTag(atk.Info.AttackTag, tags...) {
+			return
+		}
+		if w.char.StatusIsActive(icd) {
+			return
+		}
+		w.char.AddStatus(icd, 0.1*60, true)
+
+		if !w.char.StatusIsActive(name) {
+			stacks = 0
+		}
+		if stacks < 4 {
+			stacks++
+		}
+
+		w.char.AddAttackMod(character.AttackMod{
+			Base: modifier.NewBaseWithHitlag(name, 10*60),
+			Amount: func(atk *info.AttackEvent, t info.Target) []float64 {
+				if !requiredTag(atk.Info.AttackTag, tags...) {
+					return nil
+				}
+				m[attributes.CR] = cr * float64(stacks)
+				return m
+			},
+		})
+	}, fmt.Sprintf("%v-%v", name, w.char.Base.Key.String()))
+}
+
+func requiredTag(tag attacks.AttackTag, list ...attacks.AttackTag) bool {
+	return slices.Contains(list, tag)
+}

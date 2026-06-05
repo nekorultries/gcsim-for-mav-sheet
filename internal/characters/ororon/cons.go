@@ -1,0 +1,160 @@
+package ororon
+
+import (
+	"github.com/genshinsim/gcsim/pkg/core/attributes"
+	"github.com/genshinsim/gcsim/pkg/core/info"
+	"github.com/genshinsim/gcsim/pkg/core/player/character"
+	"github.com/genshinsim/gcsim/pkg/core/stacks"
+	"github.com/genshinsim/gcsim/pkg/enemy"
+	"github.com/genshinsim/gcsim/pkg/modifier"
+)
+
+const (
+	c1Key = "ororon-c1"
+	c2Key = "ororon-c2"
+	c4Key = "ororon-c4"
+	c6Key = "ororon-c6"
+)
+
+func (c *char) c1Init() {
+	if c.Base.Cons < 1 {
+		return
+	}
+
+	m := make([]float64, attributes.EndStatType)
+	m[attributes.DmgP] = 0.5
+
+	c.AddAttackMod(character.AttackMod{
+		Base: modifier.NewBase(c1Key, -1),
+		Amount: func(ae *info.AttackEvent, t info.Target) []float64 {
+			trg, ok := t.(*enemy.Enemy)
+			if !ok {
+				return nil
+			}
+			if ae.Info.Abil != a1Abil {
+				return nil
+			}
+			if !trg.StatusIsActive(c1Key) {
+				return nil
+			}
+			return m
+		},
+	})
+}
+
+func (c *char) c1ExtraBounce() int {
+	if c.Base.Cons < 1 {
+		return 0
+	}
+	return 2
+}
+
+func (c *char) makeC1cb() func(info.AttackCB) {
+	if c.Base.Cons < 1 {
+		return nil
+	}
+	if c.Base.Ascension < 1 {
+		return nil
+	}
+	return func(a info.AttackCB) {
+		if a.Target.Type() != info.TargettableEnemy {
+			return
+		}
+		trg, ok := a.Target.(*enemy.Enemy)
+		if !ok {
+			return
+		}
+		trg.AddStatus(c1Key, 12*60, true)
+	}
+}
+
+func (c *char) c2Init() {
+	if c.Base.Cons < 2 {
+		return
+	}
+	c.c2Bonus = make([]float64, attributes.EndStatType)
+}
+
+func (c *char) c2OnBurst() {
+	if c.Base.Cons < 2 {
+		return
+	}
+	c.SetTag(c2Key, 1)
+	c.AddStatMod(character.StatMod{
+		Base:         modifier.NewBaseWithHitlag(c2Key, 9*60),
+		AffectedStat: attributes.ElectroP,
+		Amount: func() []float64 {
+			c.c2Bonus[attributes.ElectroP] = min(0.08*float64(c.Tag(c2Key)), 0.32)
+			return c.c2Bonus
+		},
+	})
+}
+
+func (c *char) makeC2cb() func(info.AttackCB) {
+	if c.Base.Cons < 2 {
+		return nil
+	}
+	return func(a info.AttackCB) {
+		if a.Target.Type() != info.TargettableEnemy {
+			return
+		}
+		c.SetTag(c2Key, c.Tag(c2Key)+1)
+	}
+}
+
+func (c *char) c4BurstInterval() float64 {
+	if c.Base.Cons < 4 {
+		return 1.0
+	}
+	return 0.75
+}
+
+func (c *char) c4EnergyRestore() {
+	if c.Base.Cons < 4 {
+		return
+	}
+	c.AddEnergy(c4Key, 8)
+}
+
+func (c *char) c6Init() {
+	if c.Base.Cons < 6 {
+		return
+	}
+	c.c6bonus = make([]float64, attributes.EndStatType)
+	c.c6stacks = stacks.NewMultipleRefreshNoRemove(3, c.QueueCharTask, &c.Core.F)
+}
+
+func (c *char) c6OnBurst() {
+	if c.Base.Cons < 6 {
+		return
+	}
+	if c.Base.Ascension < 1 {
+		return
+	}
+	c.hypersense(3.2, "Hypersense (C6)", c.Core.Combat.PrimaryTarget().Pos())
+}
+
+func (c *char) c6onHypersense() {
+	if c.Base.Cons < 6 {
+		return
+	}
+	if c.Base.Ascension < 1 {
+		return
+	}
+
+	c.c6stacks.Add(9 * 60)
+
+	// TODO: Is this buff hitlag affected per character? Or is it hitlag affected on Ororon only?
+	for _, char := range c.Core.Player.Chars() {
+		char.AddStatMod(character.StatMod{
+			Base: modifier.NewBaseWithHitlag(c6Key, 9*60),
+			Amount: func() []float64 {
+				if c.Core.Player.Active() != char.Index() {
+					return nil
+				}
+				c.c6bonus[attributes.ATKP] = float64(c.c6stacks.Count()) * 0.1
+				return c.c6bonus
+			},
+		})
+	}
+}
