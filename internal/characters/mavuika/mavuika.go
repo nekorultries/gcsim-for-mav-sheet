@@ -125,6 +125,11 @@ func (c *char) Condition(fields []string) (any, error) {
 		return c.nightsoulState.Condition(fields)
 	case "fightingspirit":
 		return c.fightingSpirit, nil
+	case "burst_active":
+		if c.StatusIsActive(burstKey) {
+			return 1, nil
+		}
+		return 0, nil
 	default:
 		return c.Character.Condition(fields)
 	}
