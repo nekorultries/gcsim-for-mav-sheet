@@ -32,15 +32,21 @@ const (
 
 	LunarReactionStartDelim
 	AttackTagReactionLunarCharge
+	AttackTagReactionLunarCrystallize
 	LunarReactionEndDelim
 
 	DirectLunarReactionStartDelim
 	AttackTagDirectLunarCharged
 	AttackTagDirectLunarBloom
+	AttackTagDirectLunarCrystallize
 	DirectLunarReactionEndDelim
 
 	AttackTagLength
 )
+
+func AttackTagIsLunar(atkTag AttackTag) bool {
+	return LunarReactionStartDelim < atkTag && atkTag < LunarReactionEndDelim || DirectLunarReactionStartDelim < atkTag && atkTag < DirectLunarReactionEndDelim
+}
 
 type StrikeType int
 
@@ -59,9 +65,3 @@ const (
 	AdditionalTagNightsoul
 	AdditionalTagKinichCannon
 )
-
-func AttackTagIsLunar(tag AttackTag) bool {
-	isReaction := LunarReactionStartDelim < tag && tag < LunarReactionEndDelim
-	isDirect := DirectLunarReactionStartDelim < tag && tag < DirectLunarReactionEndDelim
-	return isReaction || isDirect
-}

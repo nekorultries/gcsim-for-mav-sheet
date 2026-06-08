@@ -13,12 +13,13 @@ import (
 )
 
 const (
-	LcKey    = "lunarcharged-cloud"
-	lcSrcKey = "lunarcharged-cloud-src"
-	lcIcdKey = "lunarcharged-cloud-icd"
+	LcKey            = "lunarcharged-cloud"
+	LcIcdOverrideKey = "lunarcharged-icd-override"
+	lcSrcKey         = "lunarcharged-cloud-src"
+	lcIcdKey         = "lunarcharged-cloud-icd"
 )
 
-var lcContributorMult = []float64{1.0, 1.0 / 2.0, 1.0 / 12.0, 1.0 / 12.0}
+var lcContributorMult = []float64{0.6, 0.3, 0.05, 0.05}
 
 func (r *Reactable) TryAddLC(a *info.AttackEvent) bool {
 	if a.Info.Durability < info.ZeroDur {
@@ -70,15 +71,12 @@ func (r *Reactable) TryAddLC(a *info.AttackEvent) bool {
 }
 
 type lcContribution = struct {
-	dmg          float64
-	isCrit       bool
-	charInd      int
-	cr           float64
-	cd           float64
-	em           float64
-	react        float64
-	elev         float64
-	baseDmgBonus float64
+	dmg     float64
+	isCrit  bool
+	charInd int
+	cr      float64
+	cd      float64
+	em      float64
 }
 
 func (r *Reactable) DoLCAttack() {
@@ -115,21 +113,21 @@ func (r *Reactable) DoLCAttack() {
 
 		// Emit even so PreDamageMods can be applied to the individual LC contributions
 		// Is there a way to collect these attackMods to show in logs?
-		r.core.Events.Emit(event.OnLunarChargedReactionAttack, r.self, &ae)
+		r.core.Events.Emit(event.OnLunarReactionAttack, r.self, &ae)
 
 		em := ae.Snapshot.Stats[attributes.EM]
 		cr := ae.Snapshot.Stats[attributes.CR]
 		cd := ae.Snapshot.Stats[attributes.CD]
-		react := char.ReactBonus(ae.Info)
-		totalDmg := 1.8 * combat.CalcLunarChargedDmg(char.Base.Level, react, ae.Info, em)
+
+		flatdmg := 3*combat.CalcLunarDmg(char.Base.Level, char, ae.Info, em) + ae.Info.FlatDmg
 		isCrit := false
 
 		if r.core.Rand.Float64() <= cr {
-			totalDmg *= (1 + cd)
+			flatdmg *= (1 + cd)
 			isCrit = true
 		}
 
-		contributions = append(contributions, lcContribution{totalDmg, isCrit, charInd, cr, cd, em, react, ae.Info.Elevation, ae.Info.BaseDmgBonus})
+		contributions = append(contributions, lcContribution{flatdmg, isCrit, charInd, cr, cd, em})
 	}
 
 	if len(contributions) == 0 {
@@ -156,10 +154,7 @@ func (r *Reactable) DoLCAttack() {
 			Write("mult", lcContributorMult[i]).
 			Write("cr", &contr.cr).
 			Write("cd", &contr.cd).
-			Write("em", &contr.em).
-			Write("react", &contr.react).
-			Write("elevation", &contr.elev).
-			Write("base damage bonus", &contr.baseDmgBonus)
+			Write("em", &contr.em)
 
 		ai.FlatDmg += contr.dmg * lcContributorMult[i]
 	}
@@ -229,7 +224,13 @@ func (r *Reactable) nextLCTick(src int) func() {
 			if enemy.GetAuraDurability(info.ReactionModKeyElectro) <= info.ZeroDur || enemy.GetAuraDurability(info.ReactionModKeyHydro) <= info.ZeroDur {
 				continue
 			}
-			e.AddStatus(lcIcdKey, 2*60, true)
+
+			icd, ok := r.core.Flags.Custom[LcIcdOverrideKey]
+			if !ok {
+				icd = 2 * 60
+			}
+
+			e.AddStatus(lcIcdKey, int(icd), true)
 			enemy.DoLCAttack()
 		}
 		// queue up next tick

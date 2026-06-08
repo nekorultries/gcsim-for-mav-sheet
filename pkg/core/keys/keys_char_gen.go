@@ -7,6 +7,7 @@ import (
 
 const (
 	TestCharDoNotUse Char = iota + TravelerDelim + 1
+	Aino
 	Albedo
 	Alhaitham
 	Aloy
@@ -27,12 +28,14 @@ const (
 	Citlali
 	Clorinde
 	Collei
+	Columbina
 	Cyno
 	Dahlia
 	Dehya
 	Diluc
 	Diona
 	Dori
+	Durin
 	Emilie
 	Escoffier
 	Eula
@@ -47,6 +50,7 @@ const (
 	Heizou
 	Hutao
 	Iansan
+	Illuga
 	Ineffa
 	Itto
 	Jean
@@ -62,7 +66,9 @@ const (
 	Lanyan
 	Lauma
 	Layla
+	Linnea
 	Lisa
+	Lohen
 	Lynette
 	Lyney
 	Mavuika
@@ -73,6 +79,7 @@ const (
 	Nahida
 	Navia
 	Neuvillette
+	Nicole
 	Nilou
 	Ningguang
 	Noelle
@@ -108,10 +115,15 @@ const (
 	Yoimiya
 	Yunjin
 	Zhongli
+	Zibai
 	EndCharKeys
 )
 
 func init() {
+	charNames[Aino] = "aino"
+	charPrettyName[Aino] = "Aino"
+	CharKeyToEle[Aino] = attributes.Hydro
+
 	charNames[Albedo] = "albedo"
 	charPrettyName[Albedo] = "Albedo"
 	CharKeyToEle[Albedo] = attributes.Geo
@@ -192,6 +204,10 @@ func init() {
 	charPrettyName[Collei] = "Collei"
 	CharKeyToEle[Collei] = attributes.Dendro
 
+	charNames[Columbina] = "columbina"
+	charPrettyName[Columbina] = "Columbina"
+	CharKeyToEle[Columbina] = attributes.Hydro
+
 	charNames[Cyno] = "cyno"
 	charPrettyName[Cyno] = "Cyno"
 	CharKeyToEle[Cyno] = attributes.Electro
@@ -215,6 +231,10 @@ func init() {
 	charNames[Dori] = "dori"
 	charPrettyName[Dori] = "Dori"
 	CharKeyToEle[Dori] = attributes.Electro
+
+	charNames[Durin] = "durin"
+	charPrettyName[Durin] = "Durin"
+	CharKeyToEle[Durin] = attributes.Pyro
 
 	charNames[Emilie] = "emilie"
 	charPrettyName[Emilie] = "Emilie"
@@ -272,6 +292,9 @@ func init() {
 	charPrettyName[Iansan] = "Iansan"
 	CharKeyToEle[Iansan] = attributes.Electro
 
+	charNames[Illuga] = "illuga"
+	charPrettyName[Illuga] = "Illuga"
+	CharKeyToEle[Illuga] = attributes.Geo
 
 	charNames[Ineffa] = "ineffa"
 	charPrettyName[Ineffa] = "Ineffa"
@@ -333,9 +356,17 @@ func init() {
 	charPrettyName[Layla] = "Layla"
 	CharKeyToEle[Layla] = attributes.Cryo
 
+	charNames[Linnea] = "linnea"
+	charPrettyName[Linnea] = "Linnea"
+	CharKeyToEle[Linnea] = attributes.Geo
+
 	charNames[Lisa] = "lisa"
 	charPrettyName[Lisa] = "Lisa"
 	CharKeyToEle[Lisa] = attributes.Electro
+
+	charNames[Lohen] = "lohen"
+	charPrettyName[Lohen] = "Lohen"
+	CharKeyToEle[Lohen] = attributes.Cryo
 
 	charNames[Lynette] = "lynette"
 	charPrettyName[Lynette] = "Lynette"
@@ -376,6 +407,10 @@ func init() {
 	charNames[Neuvillette] = "neuvillette"
 	charPrettyName[Neuvillette] = "Neuvillette"
 	CharKeyToEle[Neuvillette] = attributes.Hydro
+
+	charNames[Nicole] = "nicole"
+	charPrettyName[Nicole] = "Nicole"
+	CharKeyToEle[Nicole] = attributes.Pyro
 
 	charNames[Nilou] = "nilou"
 	charPrettyName[Nilou] = "Nilou"
@@ -516,4 +551,8 @@ func init() {
 	charNames[Zhongli] = "zhongli"
 	charPrettyName[Zhongli] = "Zhongli"
 	CharKeyToEle[Zhongli] = attributes.Geo
+
+	charNames[Zibai] = "zibai"
+	charPrettyName[Zibai] = "Zibai"
+	CharKeyToEle[Zibai] = attributes.Geo
 }

@@ -13,8 +13,10 @@ import (
 	_ "github.com/genshinsim/gcsim/pkg/stats/status"
 	_ "github.com/genshinsim/gcsim/pkg/stats/swap"
 
-	// artifacts
+	// artifacts// artifacts
+	_ "github.com/genshinsim/gcsim/internal/artifacts/adaycarvedfromrisingwinds"
 	_ "github.com/genshinsim/gcsim/internal/artifacts/archaic"
+	_ "github.com/genshinsim/gcsim/internal/artifacts/aubadeofmorningstarandmoon"
 	_ "github.com/genshinsim/gcsim/internal/artifacts/berserker"
 	_ "github.com/genshinsim/gcsim/internal/artifacts/blizzard"
 	_ "github.com/genshinsim/gcsim/internal/artifacts/bloodstained"
@@ -35,6 +37,7 @@ import (
 	_ "github.com/genshinsim/gcsim/internal/artifacts/gladiator"
 	_ "github.com/genshinsim/gcsim/internal/artifacts/goldentroupe"
 	_ "github.com/genshinsim/gcsim/internal/artifacts/heartofdepth"
+	_ "github.com/genshinsim/gcsim/internal/artifacts/heavensgift"
 	_ "github.com/genshinsim/gcsim/internal/artifacts/huskofopulentdreams"
 	_ "github.com/genshinsim/gcsim/internal/artifacts/instructor"
 	_ "github.com/genshinsim/gcsim/internal/artifacts/lavawalker"

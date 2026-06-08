@@ -37,6 +37,9 @@ type Reactable struct {
 	swirlCryoGCD    int
 	swirlPyroGCD    int
 	crystallizeGCD  int
+
+	// lunar crystallize specific
+	lunarCrystallizeContributor [info.MaxChars]bool
 }
 
 type Enemy interface {

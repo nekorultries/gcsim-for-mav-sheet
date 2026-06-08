@@ -23,6 +23,7 @@ const (
 	ICDGroupCynoBolt
 	ICDGroupDiluc
 	ICDGroupDoriBurst
+	ICDGroupDurin
 	ICDGroupEmilieLumidouce
 	ICDGroupEscoffierSkill
 	ICDGroupFischl
@@ -32,6 +33,7 @@ const (
 	ICDGroupLanyanRingAttack
 	ICDGroupLanyanRingAttackMix
 	ICDGroupLayla
+	ICDGroupLohenSkillAttack
 	ICDGroupLyneyExtra
 	ICDGroupMizukiSkill
 	ICDGroupNahidaSkill
@@ -134,6 +136,10 @@ func init() {
 	ICDGroupEleApplicationSequence[ICDGroupDoriBurst] = []float64{1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
 	ICDGroupDamageSequence[ICDGroupDoriBurst] = []float64{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
 
+	ICDGroupResetTimer[ICDGroupDurin] = 900
+	ICDGroupEleApplicationSequence[ICDGroupDurin] = []float64{1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0}
+	ICDGroupDamageSequence[ICDGroupDurin] = []float64{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+
 	ICDGroupResetTimer[ICDGroupEmilieLumidouce] = 120
 	ICDGroupEleApplicationSequence[ICDGroupEmilieLumidouce] = []float64{1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
 	ICDGroupDamageSequence[ICDGroupEmilieLumidouce] = []float64{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
@@ -165,6 +171,10 @@ func init() {
 	ICDGroupResetTimer[ICDGroupLanyanRingAttackMix] = 150
 	ICDGroupEleApplicationSequence[ICDGroupLanyanRingAttackMix] = []float64{1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0}
 	ICDGroupDamageSequence[ICDGroupLanyanRingAttackMix] = []float64{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+
+	ICDGroupResetTimer[ICDGroupLohenSkillAttack] = 300
+	ICDGroupEleApplicationSequence[ICDGroupLohenSkillAttack] = []float64{1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0}
+	ICDGroupDamageSequence[ICDGroupLohenSkillAttack] = []float64{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
 
 	ICDGroupResetTimer[ICDGroupLayla] = 180
 	ICDGroupEleApplicationSequence[ICDGroupLayla] = []float64{1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0}

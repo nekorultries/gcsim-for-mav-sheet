@@ -20,6 +20,10 @@ func CalcLunarChargedDmg(lvl int, reactBonus float64, atk info.AttackInfo, em fl
 	return ((1+((6*em)/(2000+em))+reactBonus)*CalcReactionBaseDmg(lvl) + atk.FlatDmg) * (1 + atk.Elevation) * (1 + atk.BaseDmgBonus)
 }
 
+func CalcLunarDmg(lvl int, src reactionBonusSrc, atk info.AttackInfo, em float64) float64 {
+	return (1 + ((6 * em) / (2000 + em)) + src.ReactBonus(atk)) * CalcReactionBaseDmg(lvl)
+}
+
 func CalcReactionDmg(lvl int, src reactionBonusSrc, atk info.AttackInfo, em float64) (float64, info.Snapshot) {
 	snap := info.Snapshot{
 		CharLvl: lvl,

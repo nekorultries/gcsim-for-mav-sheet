@@ -16,7 +16,7 @@
         "attack": 100543,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "1533656306"
+      "name_text_hash_map ": "1533656818"
     },
     "aetherdendro": {
       "id": 10000005,
@@ -34,7 +34,7 @@
         "attack": 100547,
         "burst_energy_cost": 80
       },
-      "name_text_hash_map ": "1533656306"
+      "name_text_hash_map ": "1533656818"
     },
     "aetherelectro": {
       "id": 10000005,
@@ -52,7 +52,7 @@
         "attack": 100546,
         "burst_energy_cost": 80
       },
-      "name_text_hash_map ": "1533656306"
+      "name_text_hash_map ": "1533656818"
     },
     "aethergeo": {
       "id": 10000005,
@@ -70,7 +70,7 @@
         "attack": 100545,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "1533656306"
+      "name_text_hash_map ": "1533656818"
     },
     "aetherhydro": {
       "id": 10000005,
@@ -88,7 +88,7 @@
         "attack": 100542,
         "burst_energy_cost": 80
       },
-      "name_text_hash_map ": "1533656306"
+      "name_text_hash_map ": "1533656818"
     },
     "aetherpyro": {
       "id": 10000005,
@@ -106,7 +106,24 @@
         "attack": 100541,
         "burst_energy_cost": 70
       },
-      "name_text_hash_map ": "1533656306"
+      "name_text_hash_map ": "1533656818"
+    },
+    "aino": {
+      "id": 10000121,
+      "key": "aino",
+      "rarity": "QUALITY_PURPLE",
+      "body": "BODY_LOLI",
+      "region": "ASSOC_TYPE_NODKRAI",
+      "element": "Water",
+      "weapon_class": "WEAPON_CLAYMORE",
+      "icon_name": "UI_AvatarIcon_Aino",
+      "skill_details": {
+        "skill": 11212,
+        "burst": 11215,
+        "attack": 11211,
+        "burst_energy_cost": 50
+      },
+      "name_text_hash_map ": "3887688410"
     },
     "albedo": {
       "id": 10000038,
@@ -123,7 +140,7 @@
         "attack": 10386,
         "burst_energy_cost": 40
       },
-      "name_text_hash_map ": "4108620210"
+      "name_text_hash_map ": "4108620722"
     },
     "alhaitham": {
       "id": 10000078,
@@ -140,7 +157,7 @@
         "attack": 10781,
         "burst_energy_cost": 70
       },
-      "name_text_hash_map ": "4002156906"
+      "name_text_hash_map ": "4002157418"
     },
     "aloy": {
       "id": 10000062,
@@ -157,7 +174,7 @@
         "attack": 10621,
         "burst_energy_cost": 40
       },
-      "name_text_hash_map ": "3689107586"
+      "name_text_hash_map ": "3689108098"
     },
     "amber": {
       "id": 10000021,
@@ -191,7 +208,7 @@
         "attack": 10961,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "167198962"
+      "name_text_hash_map ": "167199474"
     },
     "ayaka": {
       "id": 10000002,
@@ -259,7 +276,7 @@
         "attack": 10070,
         "burst_energy_cost": 80
       },
-      "name_text_hash_map ": "3775298658"
+      "name_text_hash_map ": "3775299170"
     },
     "beidou": {
       "id": 10000024,
@@ -293,7 +310,7 @@
         "attack": 10321,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "968892866"
+      "name_text_hash_map ": "968893378"
     },
     "candace": {
       "id": 10000072,
@@ -412,7 +429,7 @@
         "attack": 11071,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "1197974530"
+      "name_text_hash_map ": "1197975042"
     },
     "clorinde": {
       "id": 10000098,
@@ -429,7 +446,7 @@
         "attack": 10981,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "2745368786"
+      "name_text_hash_map ": "2745369298"
     },
     "collei": {
       "id": 10000067,
@@ -446,7 +463,24 @@
         "attack": 10671,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "2948361666"
+      "name_text_hash_map ": "2948362178"
+    },
+    "columbina": {
+      "id": 10000125,
+      "key": "columbina",
+      "rarity": "QUALITY_ORANGE",
+      "body": "BODY_GIRL",
+      "region": "ASSOC_TYPE_NODKRAI",
+      "element": "Water",
+      "weapon_class": "WEAPON_CATALYST",
+      "icon_name": "UI_AvatarIcon_Columbina",
+      "skill_details": {
+        "skill": 11252,
+        "burst": 11255,
+        "attack": 11251,
+        "burst_energy_cost": 60
+      },
+      "name_text_hash_map ": "1888371618"
     },
     "cyno": {
       "id": 10000071,
@@ -480,7 +514,7 @@
         "attack": 11151,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "2332663914"
+      "name_text_hash_map ": "2332664426"
     },
     "dehya": {
       "id": 10000079,
@@ -514,7 +548,7 @@
         "attack": 10160,
         "burst_energy_cost": 40
       },
-      "name_text_hash_map ": "3608179810"
+      "name_text_hash_map ": "3608180322"
     },
     "diona": {
       "id": 10000039,
@@ -531,7 +565,7 @@
         "attack": 10391,
         "burst_energy_cost": 80
       },
-      "name_text_hash_map ": "1468367026"
+      "name_text_hash_map ": "1468367538"
     },
     "dori": {
       "id": 10000068,
@@ -550,6 +584,23 @@
       },
       "name_text_hash_map ": "388272194"
     },
+    "durin": {
+      "id": 10000123,
+      "key": "durin",
+      "rarity": "QUALITY_ORANGE",
+      "body": "BODY_BOY",
+      "region": "ASSOC_TYPE_MONDSTADT",
+      "element": "Fire",
+      "weapon_class": "WEAPON_SWORD_ONE_HAND",
+      "icon_name": "UI_AvatarIcon_Durin",
+      "skill_details": {
+        "skill": 11232,
+        "burst": 11235,
+        "attack": 11231,
+        "burst_energy_cost": 70
+      },
+      "name_text_hash_map ": "2801077538"
+    },
     "emilie": {
       "id": 10000099,
       "key": "emilie",
@@ -565,7 +616,7 @@
         "attack": 10991,
         "burst_energy_cost": 50
       },
-      "name_text_hash_map ": "1705785610"
+      "name_text_hash_map ": "1705786122"
     },
     "escoffier": {
       "id": 10000112,
@@ -599,7 +650,7 @@
         "attack": 10511,
         "burst_energy_cost": 80
       },
-      "name_text_hash_map ": "3717666906"
+      "name_text_hash_map ": "3717667418"
     },
     "faruzan": {
       "id": 10000076,
@@ -616,7 +667,7 @@
         "attack": 10761,
         "burst_energy_cost": 80
       },
-      "name_text_hash_map ": "2387711482"
+      "name_text_hash_map ": "2387711994"
     },
     "fischl": {
       "id": 10000031,
@@ -650,7 +701,7 @@
         "attack": 11201,
         "burst_energy_cost": 80
       },
-      "name_text_hash_map ": "1804674298"
+      "name_text_hash_map ": "1804674810"
     },
     "freminet": {
       "id": 10000085,
@@ -667,7 +718,7 @@
         "attack": 10851,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "4201963842"
+      "name_text_hash_map ": "4201964354"
     },
     "furina": {
       "id": 10000089,
@@ -718,7 +769,7 @@
         "attack": 10371,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "2679780610"
+      "name_text_hash_map ": "2679781122"
     },
     "gorou": {
       "id": 10000055,
@@ -735,7 +786,7 @@
         "attack": 10551,
         "burst_energy_cost": 80
       },
-      "name_text_hash_map ": "3400133034"
+      "name_text_hash_map ": "3400133546"
     },
     "heizou": {
       "id": 10000059,
@@ -752,7 +803,7 @@
         "attack": 10591,
         "burst_energy_cost": 40
       },
-      "name_text_hash_map ": "646031578"
+      "name_text_hash_map ": "646032090"
     },
     "hutao": {
       "id": 10000046,
@@ -769,7 +820,7 @@
         "attack": 10461,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "1940919482"
+      "name_text_hash_map ": "1940919994"
     },
     "iansan": {
       "id": 10000110,
@@ -787,6 +838,23 @@
         "burst_energy_cost": 70
       },
       "name_text_hash_map ": "3120492514"
+    },
+    "illuga": {
+      "id": 10000127,
+      "key": "illuga",
+      "rarity": "QUALITY_PURPLE",
+      "body": "BODY_BOY",
+      "region": "ASSOC_TYPE_NODKRAI",
+      "element": "Rock",
+      "weapon_class": "WEAPON_POLE",
+      "icon_name": "UI_AvatarIcon_Illuga",
+      "skill_details": {
+        "skill": 11272,
+        "burst": 11275,
+        "attack": 11271,
+        "burst_energy_cost": 60
+      },
+      "name_text_hash_map ": "102656986"
     },
     "ineffa": {
       "id": 10000116,
@@ -837,7 +905,7 @@
         "attack": 10031,
         "burst_energy_cost": 80
       },
-      "name_text_hash_map ": "3221565738"
+      "name_text_hash_map ": "3221566250"
     },
     "kaeya": {
       "id": 10000015,
@@ -854,7 +922,7 @@
         "attack": 10073,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "4119662698"
+      "name_text_hash_map ": "4119663210"
     },
     "kaveh": {
       "id": 10000081,
@@ -922,7 +990,7 @@
         "attack": 11011,
         "burst_energy_cost": 70
       },
-      "name_text_hash_map ": "4172712122"
+      "name_text_hash_map ": "4172712634"
     },
     "kirara": {
       "id": 10000061,
@@ -939,7 +1007,7 @@
         "attack": 10611,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "1456642530"
+      "name_text_hash_map ": "1456643042"
     },
     "klee": {
       "id": 10000029,
@@ -990,7 +1058,7 @@
         "attack": 10651,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "1940821474"
+      "name_text_hash_map ": "1940821986"
     },
     "lanyan": {
       "id": 10000108,
@@ -1250,7 +1318,7 @@
         "attack": 11091,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "3784387026"
+      "name_text_hash_map ": "3784387538"
     },
     "mona": {
       "id": 10000041,
@@ -1301,7 +1369,7 @@
         "attack": 10731,
         "burst_energy_cost": 50
       },
-      "name_text_hash_map ": "712500570"
+      "name_text_hash_map ": "712501082"
     },
     "navia": {
       "id": 10000091,
@@ -1369,7 +1437,7 @@
         "attack": 10271,
         "burst_energy_cost": 40
       },
-      "name_text_hash_map ": "4127888458"
+      "name_text_hash_map ": "4127888970"
     },
     "noelle": {
       "id": 10000034,
@@ -1386,7 +1454,7 @@
         "attack": 10341,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "1921418330"
+      "name_text_hash_map ": "1921418842"
     },
     "ororon": {
       "id": 10000105,
@@ -1420,7 +1488,7 @@
         "attack": 10351,
         "burst_energy_cost": 80
       },
-      "name_text_hash_map ": "168956210"
+      "name_text_hash_map ": "168956722"
     },
     "raiden": {
       "id": 10000052,
@@ -1437,7 +1505,7 @@
         "attack": 10521,
         "burst_energy_cost": 90
       },
-      "name_text_hash_map ": "3024506994"
+      "name_text_hash_map ": "3024507506"
     },
     "razor": {
       "id": 10000020,
@@ -1454,7 +1522,7 @@
         "attack": 10201,
         "burst_energy_cost": 80
       },
-      "name_text_hash_map ": "4160146730"
+      "name_text_hash_map ": "4160147242"
     },
     "rosaria": {
       "id": 10000045,
@@ -1522,7 +1590,7 @@
         "attack": 10971,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "1431321834"
+      "name_text_hash_map ": "1431322346"
     },
     "shenhe": {
       "id": 10000063,
@@ -1539,7 +1607,7 @@
         "attack": 10631,
         "burst_energy_cost": 80
       },
-      "name_text_hash_map ": "334242122"
+      "name_text_hash_map ": "334242634"
     },
     "sigewinne": {
       "id": 10000095,
@@ -1556,7 +1624,7 @@
         "attack": 10951,
         "burst_energy_cost": 70
       },
-      "name_text_hash_map ": "781488450"
+      "name_text_hash_map ": "781488962"
     },
     "skirk": {
       "id": 10000114,
@@ -1572,7 +1640,7 @@
         "burst": 11145,
         "attack": 11141
       },
-      "name_text_hash_map ": "123650378"
+      "name_text_hash_map ": "123650890"
     },
     "sucrose": {
       "id": 10000043,
@@ -1606,7 +1674,7 @@
         "attack": 10331,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "3847142754"
+      "name_text_hash_map ": "3847143266"
     },
     "thoma": {
       "id": 10000050,
@@ -1623,7 +1691,7 @@
         "attack": 10501,
         "burst_energy_cost": 80
       },
-      "name_text_hash_map ": "3555115090"
+      "name_text_hash_map ": "3555115602"
     },
     "tighnari": {
       "id": 10000069,
@@ -1657,7 +1725,7 @@
         "attack": 11111,
         "burst_energy_cost": 70
       },
-      "name_text_hash_map ": "283438362"
+      "name_text_hash_map ": "283438874"
     },
     "venti": {
       "id": 10000022,
@@ -1708,7 +1776,7 @@
         "attack": 10861,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "370150538"
+      "name_text_hash_map ": "370151050"
     },
     "xiangling": {
       "id": 10000023,
@@ -1725,7 +1793,7 @@
         "attack": 10231,
         "burst_energy_cost": 80
       },
-      "name_text_hash_map ": "1130995834"
+      "name_text_hash_map ": "1130996346"
     },
     "xianyun": {
       "id": 10000093,
@@ -1742,7 +1810,7 @@
         "attack": 10931,
         "burst_energy_cost": 70
       },
-      "name_text_hash_map ": "3648220258"
+      "name_text_hash_map ": "3648220770"
     },
     "xiao": {
       "id": 10000026,
@@ -1759,7 +1827,7 @@
         "attack": 10261,
         "burst_energy_cost": 70
       },
-      "name_text_hash_map ": "1021947178"
+      "name_text_hash_map ": "1021947690"
     },
     "xilonen": {
       "id": 10000103,
@@ -1776,7 +1844,7 @@
         "attack": 11031,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "2515292370"
+      "name_text_hash_map ": "2515292882"
     },
     "xingqiu": {
       "id": 10000025,
@@ -1793,7 +1861,7 @@
         "attack": 10381,
         "burst_energy_cost": 80
       },
-      "name_text_hash_map ": "4197635170"
+      "name_text_hash_map ": "4197635682"
     },
     "xinyan": {
       "id": 10000044,
@@ -1827,7 +1895,7 @@
         "attack": 10581,
         "burst_energy_cost": 90
       },
-      "name_text_hash_map ": "2713452722"
+      "name_text_hash_map ": "2713453234"
     },
     "yanfei": {
       "id": 10000048,
@@ -1861,7 +1929,7 @@
         "attack": 10771,
         "burst_energy_cost": 80
       },
-      "name_text_hash_map ": "1732417970"
+      "name_text_hash_map ": "1732418482"
     },
     "yelan": {
       "id": 10000060,
@@ -1878,7 +1946,7 @@
         "attack": 10606,
         "burst_energy_cost": 70
       },
-      "name_text_hash_map ": "2848373866"
+      "name_text_hash_map ": "2848374378"
     },
     "yoimiya": {
       "id": 10000049,
@@ -1912,7 +1980,7 @@
         "attack": 10641,
         "burst_energy_cost": 60
       },
-      "name_text_hash_map ": "655825362"
+      "name_text_hash_map ": "655825874"
     },
     "zhongli": {
       "id": 10000030,
@@ -1930,6 +1998,23 @@
         "burst_energy_cost": 40
       },
       "name_text_hash_map ": "3862787418"
+    },
+    "zibai": {
+      "id": 10000126,
+      "key": "zibai",
+      "rarity": "QUALITY_ORANGE",
+      "body": "BODY_LADY",
+      "region": "ASSOC_TYPE_NODKRAI",
+      "element": "Rock",
+      "weapon_class": "WEAPON_SWORD_ONE_HAND",
+      "icon_name": "UI_AvatarIcon_Zibai",
+      "skill_details": {
+        "skill": 11262,
+        "burst": 11265,
+        "attack": 11261,
+        "burst_energy_cost": 60
+      },
+      "name_text_hash_map ": "937533090"
     }
   }
 }

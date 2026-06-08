@@ -33,8 +33,10 @@ func (s Set) String() string {
 
 var setNames = []string{
 	"",
+	"adaycarvedfromrisingwinds",
 	"adventurer",
 	"archaicpetra",
+	"aubadeofmorningstarandmoon",
 	"berserker",
 	"blizzardstrayer",
 	"bloodstainedchivalry",
@@ -53,6 +55,7 @@ var setNames = []string{
 	"gildeddreams",
 	"goldentroupe",
 	"heartofdepth",
+	"heavensgift",
 	"huskofopulentdreams",
 	"instructor",
 	"lavawalker",
@@ -94,8 +97,10 @@ var setNames = []string{
 
 const (
 	NoSet Set = iota
+	ADayCarvedFromRisingWinds
 	Adventurer
 	ArchaicPetra
+	AubadeOfMorningstarAndMoon
 	Berserker
 	BlizzardStrayer
 	BloodstainedChivalry
@@ -114,6 +119,7 @@ const (
 	GildedDreams
 	GoldenTroupe
 	HeartOfDepth
+	HeavensGift
 	HuskOfOpulentDreams
 	Instructor
 	Lavawalker

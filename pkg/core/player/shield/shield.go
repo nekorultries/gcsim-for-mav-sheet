@@ -31,6 +31,8 @@ const (
 	CitlaliSkill
 	DahliaBurst
 	IneffaSkill
+	ColumbinaC1
+	NicoleSkill
 	EndType
 )
 

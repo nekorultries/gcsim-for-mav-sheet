@@ -204,6 +204,11 @@
     "element": "electro",
     "weapon_class": "sword"
   },
+  "lauma": {
+    "rarity": 5,
+    "element": "dendro",
+    "weapon_class": "catalyst"
+  },
   "layla": {
     "rarity": 4,
     "element": "cryo",
@@ -242,6 +247,11 @@
   "ningguang": {
     "rarity": 4,
     "element": "geo",
+    "weapon_class": "catalyst"
+  },
+  "nicole": {
+    "rarity": 5,
+    "element": "pyro",
     "weapon_class": "catalyst"
   },
   "nilou": {
